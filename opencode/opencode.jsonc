@@ -5,8 +5,13 @@
   "lsp": true,
   "formatter": true,
   "autoupdate": "notify",
-  "experimental": {
-    "background_compaction": true
+  "compaction": {
+    "auto": true,
+    "background": true,
+    "keep": {
+      "tokens": 15000
+    },
+    "buffer": "50%"
   },
   "enabled_providers": [
     "opencode",
