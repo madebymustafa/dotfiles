@@ -108,7 +108,6 @@ export EDITOR="nvim"
 
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-export PATH="$PATH:/Users/mustafa/.lmstudio/bin"
 
 
 # ─── Secrets (sourced from ~/.env, kept out of the dotfiles repo) ───────────
