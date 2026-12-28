@@ -79,6 +79,9 @@ config.default_cursor_style = "BlinkingUnderline"
 config.animation_fps = 1
 config.cursor_blink_ease_in = "Constant"
 config.cursor_blink_ease_out = "Constant"
+-- Double the font's underline thickness (~4px at 19pt on Retina). Using a
+-- percentage keeps the cursor proportional when the font is zoomed.
+config.cursor_thickness = "200%"
 
 -- ─── Key bindings ───────────────────────────────────────────────────────────
 -- Pane management, built on Cmd+Shift (comfortable thumb chord, and free of
