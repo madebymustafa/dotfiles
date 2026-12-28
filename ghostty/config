@@ -34,3 +34,15 @@ mouse-hide-while-typing = true
 macos-option-as-alt = true
 macos-non-native-fullscreen = true
 gtk-titlebar = true
+
+# Cursor: blinking 5px bar, 10% shorter than the cell, Catppuccin text color.
+# Ghostty's shell integration normally forces a bar at the prompt (the `cursor`
+# feature) and overrides cursor-style; keep that feature off.
+cursor-style = bar
+cursor-style-blink = true
+cursor-color = "#CDD6F4"
+# Bar width: 5px (1px default + 4px adjustment).
+adjust-cursor-thickness = 4
+# Bar height: 10% shorter than the cell, centered vertically.
+adjust-cursor-height = -10%
+shell-integration-features = no-cursor
