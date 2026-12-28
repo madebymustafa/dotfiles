@@ -78,15 +78,5 @@
         }
       }
     }
-  },
-  "mcp": {
-    "XcodeBuildMCP": {
-      "type": "local",
-      "command": [
-        "xcodebuildmcp",
-        "mcp"
-      ],
-      "enabled": false
-    }
   }
 }
