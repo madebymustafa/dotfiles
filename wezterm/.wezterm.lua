@@ -137,22 +137,50 @@ wezterm.on("open-uri", function(window, pane, uri)
 	wezterm.log_info("open-uri: " .. uri)
 end)
 
--- ─── Startup position ───────────────────────────────────────────────────────
--- Launch at 60% of screen size, centred on the active display.
+-- ─── Window placement ───────────────────────────────────────────────────────
+-- Open windows at 60% of the active display, centred.
+-- Size and position through set_inner_size/set_position after spawning:
+-- spawn_window's x/y get divided by the display scale twice on macOS Retina,
+-- which lands the window off-centre. New windows (Cmd+N, Dock reopen, cli)
+-- skip gui-startup, so update-status centres them once on first sight.
+
+local centred = {}
+
+for _, win in ipairs(wezterm.mux.all_windows()) do
+	centred["w" .. tostring(win:window_id())] = true
+end
+
+local function centre_window(gw)
+	local screen = wezterm.gui.screens().active
+	local width = screen.width * 0.6
+	local height = screen.height * 0.6
+	gw:set_inner_size(width, height)
+	gw:set_position((screen.width - width) / 2, (screen.height - height) / 2)
+end
+
+local function centre_new_window(window)
+	local ok, id = pcall(function()
+		return window:window_id()
+	end)
+	if not ok then
+		return
+	end
+	local key = "w" .. tostring(id)
+	if centred[key] then
+		return
+	end
+	centred[key] = true
+	centre_window(window)
+end
+
+wezterm.on("update-status", function(window, pane)
+	centre_new_window(window)
+end)
 
 wezterm.on("gui-startup", function()
-	local screen = wezterm.gui.screens().active
-	local ratio = 0.6
-	local width = screen.width * ratio
-	local height = screen.height * ratio
-	local tab, pane, window = wezterm.mux.spawn_window({
-		position = {
-			x = (screen.width - width) / 2,
-			y = (screen.height - height) / 2,
-			origin = "ActiveScreen",
-		},
-	})
-	window:gui_window():set_inner_size(width, height)
+	local _, _, window = wezterm.mux.spawn_window({})
+	centred["w" .. tostring(window:window_id())] = true
+	centre_window(window:gui_window())
 end)
 
 return config
