@@ -62,6 +62,12 @@ end
 
 config.color_scheme = "Catppuccin Mocha (Gogh)"
 config.font = wezterm.font("JetBrains Mono")
+-- WezTerm's default bold on JetBrains Mono jumps to ExtraBold. Medium keeps
+-- bold cells (the p10k clock, tmux pills, TUI emphasis) closer to regular.
+config.font_rules = {
+	{ intensity = "Bold", italic = false, font = wezterm.font("JetBrains Mono", { weight = "Medium" }) },
+	{ intensity = "Bold", italic = true, font = wezterm.font("JetBrains Mono", { weight = "Medium", style = "Italic" }) },
+}
 config.font_size = 19
 config.enable_tab_bar = false
 -- RESIZE = hidden titlebar. On nightly builds macOS still supplies the native

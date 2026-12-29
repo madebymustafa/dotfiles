@@ -6,6 +6,7 @@ Shell config. `.zshrc` + Powerlevel10k prompt (`.p10k.zsh`) + `.zprofile`.
   autosuggestions and fast-syntax-highlighting (async; loaded last). Everything
   is cloned into `~/.oh-my-zsh/custom` by `install.sh`, so a fresh machine
   renders the same prompt with zero extra steps.
+- Right prompt shows the time in bold (`at HH:MM:SS p.m.`); WezTerm renders bold as JetBrains Mono Medium
 - PATH blocks for ~/.local/bin, LM Studio, bun and Homebrew bin/sbin
 - thefuck alias, secrets sourced from untracked `~/.env`
 

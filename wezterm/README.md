@@ -4,6 +4,7 @@ Primary terminal emulator. Config: `.wezterm.lua` (symlinked from
 `~/.wezterm.lua`).
 
 - Catppuccin Mocha (Gogh) scheme, JetBrains Mono at 19pt
+- Bold cells render as JetBrains Mono Medium (`font_rules`) instead of the default ExtraBold
 - 80% opacity with blur, no tab bar, resize-only decorations
 - Launches and opens new windows at 60% of the active display, centred
 - Custom asymmetric window padding
